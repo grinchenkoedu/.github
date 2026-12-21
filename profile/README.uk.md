@@ -38,8 +38,8 @@
 
 ## 🌟 Популярні проєкти
 
-*   **[opencode-skills](https://github.com/grinchenkoedu/opencode-skills)**, **[antigravity-skills](https://github.com/grinchenkoedu/antigravity-skills)** & **[claude-skills](https://github.com/grinchenkoedu/claude-skills)** — наші спільні набори
-    навичок [OpenCode](https://opencode.ai), [Google Antigravity](https://antigravity.google/docs) та [Claude Code](https://claude.com/claude-code) для щоденної розробки: планування,
+*   **[gku-skills](https://github.com/grinchenkoedu/gku-skills)** & **[opencode-skills](https://github.com/grinchenkoedu/opencode-skills)** — наші спільні набори
+    навичок [Claude Code](https://claude.com/claude-code), [Google Antigravity](https://antigravity.google/docs) та [OpenCode](https://opencode.ai) для щоденної розробки: планування,
     реалізація, рецензування та перевірка. Не прив'язані до конкретного репозиторію,
     документація англійською та українською. Див. нижче.
 *   **[local_cleanup](https://github.com/grinchenkoedu/local_cleanup)** — надійний плагін Moodle,
@@ -56,41 +56,40 @@
 ## 🤖 Розробка за допомогою ШІ
 
 Ми розробляємо із залученням ШІ відкрито й усвідомлено. Наші спільні набори інструментів —
-**[opencode-skills](https://github.com/grinchenkoedu/opencode-skills)**, **[antigravity-skills](https://github.com/grinchenkoedu/antigravity-skills)** та **[claude-skills](https://github.com/grinchenkoedu/claude-skills)**: навички
-[OpenCode](https://opencode.ai), [Google Antigravity](https://antigravity.google/docs) та [Claude Code](https://claude.com/claude-code), що покривають звичайний робочий день розробника.
+**[gku-skills](https://github.com/grinchenkoedu/gku-skills)** (для [Claude Code](https://claude.com/claude-code) і [Google Antigravity](https://antigravity.google/docs)) та **[opencode-skills](https://github.com/grinchenkoedu/opencode-skills)** (для [OpenCode](https://opencode.ai)): навички, що покривають звичайний робочий день розробника.
+
+Для **Claude Code**, встановлення через маркетплейс:
+```
+/plugin marketplace add grinchenkoedu/gku-skills
+/plugin install gku@grinchenkoedu
+```
+
+Для **Google Antigravity (`agy`)**, встановлення нативного плагіна:
+```bash
+agy plugin install https://github.com/grinchenkoedu/gku-skills/tree/main/agy-plugins/gku
+```
 
 Для **OpenCode**, клонуйте репозиторій і запустіть інсталятор:
 ```bash
 git clone https://github.com/grinchenkoedu/opencode-skills.git && cd opencode-skills && ./install.sh
 ```
 
-Для **Antigravity**, миттєве встановлення через термінал:
-```bash
-curl -fsSL https://raw.githubusercontent.com/grinchenkoedu/antigravity-skills/main/install.sh | bash
-```
+Набори дотримуються спільного процесу: `gku-skills` використовує простір імен `/gku:` і в Claude Code, і в Antigravity, а OpenCode — префікс `dev-` (через меню `/skills`):
 
-Для **Claude Code**, встановлення через маркетплейс:
-```
-/plugin marketplace add grinchenkoedu/claude-skills
-/plugin install gku@grinchenkoedu
-```
-
-Набори дотримуються спільного процесу: OpenCode використовує префікс `dev-` (через меню `/skills`) і додатково має `/dev-plan-manual` для кроків, які ви пишете вручну, а Claude Code і Antigravity — `gku` (з роздільником `:` або `-`):
-
-| Що робить | OpenCode | Claude Code | Antigravity |
-|---|---|---|---|
-| Створює `AGENTS.md`, `CLAUDE.md` або `GEMINI.md` репозиторію — команди та домовленості його родини | `/dev-init` | `/gku:init` | `/gku-init` |
-| Читає весь репозиторій проти правил і повертає план, поділений на раунди завбільшки з гілку | `/dev-audit` | `/gku:audit` | `/gku-audit` |
-| Шукає відповідь у коді та в інтернеті — для тих версій, які у вас справді працюють | `/dev-research` | `/gku:research` | `/gku-research` |
-| Перетворює запит або письмовий опис на план, звірений із реальним кодом | `/dev-plan` | `/gku:plan` | `/gku-plan` |
-| Планує роботу, яку ви пишете вручну, покроково | `/dev-plan-manual` | — | — |
-| Виконує його крок за кроком, продовжуючи з місця зупинки після перерви | `/dev-implement` | `/gku:implement` | `/gku-implement` |
-| Перевіряє ваші власні зміни перед відправкою | `/dev-review` | `/gku:review` | `/gku-review` |
-| Розслідує симптом або застосовує зауваження з рецензії — по коміту на кожне | `/dev-fix` | `/gku:fix` | `/gku-fix` |
-| Відкриває пул-реквест для цієї гілки, або оновлює вже існуючий | `/dev-pr` | `/gku:pr` | `/gku-pr` |
-| Рецензує чужий пул-реквест в ізольованому робочому дереві | `/dev-pr-review` | `/gku:pr-review` | `/gku-pr-review` |
-| Опрацьовує коментарі рецензентів — спершу вердикт, жодних сліпих виправлень | `/dev-pr-resolve` | `/gku:pr-resolve` | `/gku-pr-resolve` |
-| Запускає тести й перевіряє, що воно справді працює | `/dev-verify` | `/gku:verify` | `/gku-verify` |
+| Що робить | Claude Code та Antigravity (`gku-skills`) | OpenCode (`opencode-skills`) |
+|---|---|---|
+| Створює `CLAUDE.md`, `GEMINI.md` або `AGENTS.md` репозиторію — команди та домовленості його родини | `/gku:init` | `/dev-init` |
+| Читає весь репозиторій проти правил і повертає план, поділений на раунди завбільшки з гілку | `/gku:audit` | `/dev-audit` |
+| Шукає відповідь у коді та в інтернеті — для тих версій, які у вас справді працюють | `/gku:research` | `/dev-research` |
+| Перетворює запит або письмовий опис на план, звірений із реальним кодом | `/gku:plan` | `/dev-plan` |
+| Планує роботу, яку ви пишете вручну, покроково | `/gku:plan --manual` | `/dev-plan-manual` |
+| Виконує його крок за кроком, продовжуючи з місця зупинки після перерви | `/gku:implement` | `/dev-implement` |
+| Перевіряє ваші власні зміни перед відправкою | `/gku:review` | `/dev-review` |
+| Розслідує симптом або застосовує зауваження з рецензії — по коміту на кожне | `/gku:fix` | `/dev-fix` |
+| Відкриває пул-реквест для цієї гілки, або оновлює вже існуючий | `/gku:pr` | `/dev-pr` |
+| Рецензує чужий пул-реквест в ізольованому робочому дереві | `/gku:pr-review` | `/dev-pr-review` |
+| Опрацьовує коментарі рецензентів — спершу вердикт, жодних сліпих виправлень | `/gku:pr-resolve` | `/dev-pr-resolve` |
+| Запускає тести й перевіряє, що воно справді працює | `/gku:verify` | `/dev-verify` |
 
 Окрім префікса, різниця — у середовищі, а не в методі: кожен набір пише той файл із
 домовленостями, який читає його інструмент — `AGENTS.md`, `CLAUDE.md` чи `GEMINI.md`, — і ставиться так, як
@@ -113,13 +112,13 @@ Docker-контейнера** — тож перевірки йдуть на ті
 
 1. **Працюйте в гілці** — `feature/<короткий-опис>` або `fix/<короткий-опис>`. Будь ласка, не
    надсилайте зміни напряму до основної гілки.
-2. **Спершу прочитайте домовленості самого репозиторію.** Якщо у проєкті є `AGENTS.md` чи
-   `CLAUDE.md`, саме цей файл є джерелом істини щодо налаштування, стилю коду та випуску.
+2. **Спершу прочитайте домовленості самого репозиторію.** Якщо у проєкті є `AGENTS.md`,
+   `CLAUDE.md` чи `GEMINI.md`, саме цей файл є джерелом істини щодо налаштування, стилю коду та випуску.
 3. **Використовуйте Docker для локальної розробки.** Більшість наших проєктів має
    `docker-compose.yml` або `Makefile`, тож PHP, Composer чи Python встановлювати локально не
    потрібно.
-4. **Перевірте власну роботу перед тим, як просити рецензію** — командою `/gku:review` чи `/gku-review` з наших
-   набору або просто уважно прочитавши власний diff.
+4. **Перевірте власну роботу перед тим, як просити рецензію** — командою `/gku:review` (або `/dev-review` в OpenCode) з наших
+   наборів або просто уважно прочитавши власний diff.
 5. **Відкрийте Pull Request і призначте рецензентом [@matasarei](https://github.com/matasarei).**
    Кожна зміна перед злиттям переглядається людиною; автоматична рецензія — це перший прохід, а не
    схвалення.

@@ -38,8 +38,8 @@ Our development primarily focuses on:
 
 ## 🌟 Featured Projects
 
-*   **[opencode-skills](https://github.com/grinchenkoedu/opencode-skills)**, **[antigravity-skills](https://github.com/grinchenkoedu/antigravity-skills)** & **[claude-skills](https://github.com/grinchenkoedu/claude-skills)** — our shared toolkits of
-    [OpenCode](https://opencode.ai), [Google Antigravity](https://antigravity.google/docs), and [Claude Code](https://claude.com/claude-code) skills for everyday development: planning,
+*   **[gku-skills](https://github.com/grinchenkoedu/gku-skills)** & **[opencode-skills](https://github.com/grinchenkoedu/opencode-skills)** — our shared toolkits of
+    [Claude Code](https://claude.com/claude-code), [Google Antigravity](https://antigravity.google/docs), and [OpenCode](https://opencode.ai) skills for everyday development: planning,
     implementing, reviewing and verifying. Repository-agnostic, documented in English and
     Ukrainian. See below.
 *   **[local_cleanup](https://github.com/grinchenkoedu/local_cleanup)** — a robust Moodle plugin
@@ -55,41 +55,40 @@ Our development primarily focuses on:
 ## 🤖 AI-Assisted Development
 
 We develop with AI assistance openly and deliberately. Our shared toolkits live in
-**[opencode-skills](https://github.com/grinchenkoedu/opencode-skills)**, **[antigravity-skills](https://github.com/grinchenkoedu/antigravity-skills)**, and **[claude-skills](https://github.com/grinchenkoedu/claude-skills)** —
-[OpenCode](https://opencode.ai), [Google Antigravity](https://antigravity.google/docs), and [Claude Code](https://claude.com/claude-code) skills covering an ordinary development day.
+**[gku-skills](https://github.com/grinchenkoedu/gku-skills)** (for [Claude Code](https://claude.com/claude-code) and [Google Antigravity](https://antigravity.google/docs)) and **[opencode-skills](https://github.com/grinchenkoedu/opencode-skills)** (for [OpenCode](https://opencode.ai)) — skills covering an ordinary development day.
+
+For **Claude Code**, install via the marketplace:
+```
+/plugin marketplace add grinchenkoedu/gku-skills
+/plugin install gku@grinchenkoedu
+```
+
+For **Google Antigravity (`agy`)**, install the native plugin:
+```bash
+agy plugin install https://github.com/grinchenkoedu/gku-skills/tree/main/agy-plugins/gku
+```
 
 For **OpenCode**, clone and run the installer:
 ```bash
 git clone https://github.com/grinchenkoedu/opencode-skills.git && cd opencode-skills && ./install.sh
 ```
 
-For **Antigravity**, install them instantly via terminal:
-```bash
-curl -fsSL https://raw.githubusercontent.com/grinchenkoedu/antigravity-skills/main/install.sh | bash
-```
+The toolkits share the same workflow: `gku-skills` uses the `/gku:` namespace across both Claude Code and Antigravity, while OpenCode uses `dev-` (accessed via the `/skills` picker):
 
-For **Claude Code**, install them via the marketplace:
-```
-/plugin marketplace add grinchenkoedu/claude-skills
-/plugin install gku@grinchenkoedu
-```
-
-The toolkits share the same workflow: OpenCode uses `dev-` (accessed via the `/skills` picker) and adds `/dev-plan-manual` for hand-written steps, while Claude Code and Antigravity use the `gku` prefix (with `:` vs `-` separators):
-
-| What it does | OpenCode | Claude Code | Antigravity |
-|---|---|---|---|
-| Write a repository's `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` — commands plus its family's conventions | `/dev-init` | `/gku:init` | `/gku-init` |
-| Read a whole repository against the rules and hand back a plan, in branch-sized rounds | `/dev-audit` | `/gku:audit` | `/gku-audit` |
-| Find an answer across the code and the internet, for the versions you actually run | `/dev-research` | `/gku:research` | `/gku-research` |
-| Turn a request or a written brief into a plan, checked against the real code | `/dev-plan` | `/gku:plan` | `/gku-plan` |
-| Plan work you write by hand, one walkthrough at a time | `/dev-plan-manual` | — | — |
-| Build it step by step, resuming where it stopped if interrupted | `/dev-implement` | `/gku:implement` | `/gku-implement` |
-| Check your own changes before you push them | `/dev-review` | `/gku:review` | `/gku-review` |
-| Investigate a symptom, or apply review findings — one commit each | `/dev-fix` | `/gku:fix` | `/gku-fix` |
-| Open the pull request for this branch, or update the existing one | `/dev-pr` | `/gku:pr` | `/gku-pr` |
-| Review someone else's pull request in an isolated worktree | `/dev-pr-review` | `/gku:pr-review` | `/gku-pr-review` |
-| Work through review comments — verdict first, never blind fixes | `/dev-pr-resolve` | `/gku:pr-resolve` | `/gku-pr-resolve` |
-| Run the tests and drive the real thing to prove it works | `/dev-verify` | `/gku:verify` | `/gku-verify` |
+| What it does | Claude Code & Antigravity (`gku-skills`) | OpenCode (`opencode-skills`) |
+|---|---|---|
+| Write a repository's `CLAUDE.md`, `GEMINI.md`, or `AGENTS.md` — commands plus its family's conventions | `/gku:init` | `/dev-init` |
+| Read a whole repository against the rules and hand back a plan, in branch-sized rounds | `/gku:audit` | `/dev-audit` |
+| Find an answer across the code and the internet, for the versions you actually run | `/gku:research` | `/dev-research` |
+| Turn a request or a written brief into a plan, checked against the real code | `/gku:plan` | `/dev-plan` |
+| Plan work you write by hand, one walkthrough at a time | `/gku:plan --manual` | `/dev-plan-manual` |
+| Build it step by step, resuming where it stopped if interrupted | `/gku:implement` | `/dev-implement` |
+| Check your own changes before you push them | `/gku:review` | `/dev-review` |
+| Investigate a symptom, or apply review findings — one commit each | `/gku:fix` | `/dev-fix` |
+| Open the pull request for this branch, or update the existing one | `/gku:pr` | `/dev-pr` |
+| Review someone else's pull request in an isolated worktree | `/gku:pr-review` | `/dev-pr-review` |
+| Work through review comments — verdict first, never blind fixes | `/gku:pr-resolve` | `/dev-pr-resolve` |
+| Run the tests and drive the real thing to prove it works | `/gku:verify` | `/dev-verify` |
 
 Beyond the prefix, what differs is the harness rather than the method: each set writes the
 conventions file its own tool reads — `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` — and installs the way that tool
@@ -111,11 +110,11 @@ We welcome contributions from our students, faculty, and the global open-source 
 
 1. **Work on a branch** — `feature/<short-description>` or `fix/<short-description>`. Please do
    not push directly to the default branch.
-2. **Read the repository's own conventions first.** Where a project has an `AGENTS.md` or
-   `CLAUDE.md`, that file is the source of truth for its setup, coding style and release steps.
+2. **Read the repository's own conventions first.** Where a project has an `AGENTS.md`,
+   `CLAUDE.md`, or `GEMINI.md`, that file is the source of truth for its setup, coding style and release steps.
 3. **Use Docker for local development.** Most of our projects ship a `docker-compose.yml` or a
    `Makefile`, so you should not need PHP, Composer or Python installed on your machine.
-4. **Check your own work before asking for review** — `/gku:review` or `/gku-review` from our toolkits, or simply read
+4. **Check your own work before asking for review** — `/gku:review` (or `/dev-review` in OpenCode) from our toolkits, or simply read
    your own diff carefully.
 5. **Open a Pull Request and request [@matasarei](https://github.com/matasarei) as the reviewer.**
    Every change is reviewed by a person before it is merged; an automated review is a first pass,
